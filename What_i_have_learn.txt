@@ -1,0 +1,15 @@
+1.
+Because .\venv\Scripts\activate refers to a folder that doesn’t exist in your venv. This environment has venv\bin instead, and PowerShell’s activation script is Activate.ps1.
+Use:
+Scripts\activate is for the standard Windows venv layout; yours was created with MSYS2 Python, which uses bin.
+
+2.Problem: The old virtual environment used MSYS2 Python 3.14. Its activation script was in venv\bin, so .\venv\Scripts\activate pointed to a folder that didn’t exist. Also, pip couldn’t build the uuid-utils dependency because its build tool didn’t support the MSYS2 platform.
+
+Fix: I recreated the environment using standard Windows Python 3.10. VS Code now detects it at venv\Scripts\python.exe. In PowerShell, I activate it with .\venv\Scripts\Activate.ps1, then install the packages from download.txt.
+
+You already have standard Windows Python 3.10, which is suitable. The Python version isn’t what determines that command syntax—PowerShell does.
+
+In PowerShell, use:
+.\venv\Scripts\Activate.ps1
+The exact command .\venv\Scripts\activate (without an extension) isn’t the standard PowerShell activation command. In Command Prompt, the equivalent is:
+venv\Scripts\activate.bat
